@@ -4,17 +4,17 @@
 
 SQL layout of the `syncroton_synckey` table
 
-  `CREATE TABLE `syncroton_synckey` (`
-    ``id` varchar(40) NOT NULL,`
-    ``device_id` varchar(40) NOT NULL DEFAULT ,`
-    ``type` varchar(64) NOT NULL DEFAULT ,`
-    ``counter` int(11) unsigned NOT NULL DEFAULT '0',`
-    ``lastsync` datetime DEFAULT NULL,`
-    ``pendingdata` longblob,`
-    `PRIMARY KEY (`device_id`,`type`,`counter`),`
-    `CONSTRAINT `syncroton_synckey::device_id--syncroton_device::id` FOREIGN KEY (`device_id`) REFERENCES `
-  ``syncroton_device` (`id`) ON DELETE CASCADE ON UPDATE CASCADE`
-  `);`
+    CREATE TABLE `syncroton_synckey` (
+      `id` varchar(40) NOT NULL,
+      `device_id` varchar(40) NOT NULL DEFAULT ,
+      `type` varchar(64) NOT NULL DEFAULT ,
+      `counter` int(11) unsigned NOT NULL DEFAULT '0',
+      `lastsync` datetime DEFAULT NULL,
+      `pendingdata` longblob,
+      PRIMARY KEY (`device_id`,`type`,`counter`),
+      CONSTRAINT `syncroton_synckey::device_id--syncroton_device::id` FOREIGN KEY (`device_id`) REFERENCES 
+    `syncroton_device` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+    );
 
 Each Sync command send by the client has a unique SyncKey. At the beginning of each Sync command, Syncroton validates this SyncKey using the function validate($_deviceId, $_folderId, $_syncKey). If the SyncKey can be validated, the Sync command continues as requested. If not, it will signal the client, that he has to forget any content sent by the server and must start the synchronisation process from the beginning. In this case all stored syncstates for the folder have to be deleted via resetState($_deviceId, $_folderId).
 
